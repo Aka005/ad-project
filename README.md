@@ -1,15 +1,12 @@
 # 🏢 Active Directory Security Lab (GOAD)
-This project involved deploying and attacking a realistic Active Directory environment using the Game of Active Directory (GOAD) lab. The goal was to understand how attackers exploit misconfigurations in Windows domains and how those weaknesses lead to privilege escalation and domain compromise. This project strengthened my enterprise security, AD enumeration, and offensive security skills.
+This project focused on deploying and attacking a realistic enterprise Active Directory environment using the Game of Active Directory (GOAD) lab. I analyzed how attackers exploit Active Directory misconfigurations to move laterally, escalate privileges, and ultimately compromise a domain. The lab strengthened my skills in AD enumeration, Windows enterprise security, and offensive security techniques, while also reinforcing defensive security concepts.
 <br><br>
 ## 🛠️ Technologies
 - Kali Linux (Attacker VM)
 - VirtualBox
 - Active Directory (GOAD Lab)
-- GOAD-DC01 (Domain Controller)
-- GOAD-DC02 (Domain Controller)
-- GOAD-DC03 (Domain Controller)
-- GOAD-SRV02 (Member Server)
-- GOAD-SRV03 (Member Server)
+- GOAD-DC01, GOAD-DC02, GOAD-DC03 (Domain Controllers)
+- GOAD-SRV02, GOAD-SRV03 (Member Servers)
 - Verdant (GOAD domain)
 - SMB / LDAP / Kerberos
 - Nmap
@@ -19,10 +16,10 @@ This project involved deploying and attacking a realistic Active Directory envir
 <br><br>
 ## ✨ Features
 - Multi-DC Active Directory domain (Verdant)
-- Realistic enterprise-style Windows servers
-- Multiple attack paths across domain controllers and servers
-- SMB, LDAP, and Kerberos enumeration
-- Safe, isolated lab for offensive security practice
+- Realistic enterprise Windows servers and trust relationships
+- SMB, LDAP, and Kerberos-based enumeration
+- Multiple privilege escalation and lateral movement paths
+- Fully isolated lab for safe offensive security testing
 <br><br>
 ## ⌨️ Key Commands
 nmap -sC -sV <target_ip>
@@ -40,12 +37,12 @@ bloodhound-python -u user -p pass -d verdant.local -ns <dc_ip>
 ping <dc_ip>
 nslookup verdant.local
 3. Enumerate the Domain
-nmap -sC -sV <target_ip>
-smbclient -L //<target_ip> -U guest
+- Scanned hosts and services with Nmap
+- Enumerated SMB shares and permissions
+- Queried LDAP for domain objects
 4. Analyze Active Directory
-- Enumerate domain users and groups
-- Collect AD data from Verdant
-- Visualize privilege escalation paths with BloodHound
+- Collected domain data from Verdant
+- Mapped relationships and attack paths using BloodHound
 5. Exploit Misconfigurations
 - Weak credentials
 - Misconfigured SMB shares
@@ -53,33 +50,24 @@ smbclient -L //<target_ip> -U guest
 - ACL and privilege escalation paths
 <br><br>
 ## What I Learned
-- 🏢 Active Directory Architecture:
-Gained a deep understanding of how enterprise AD environments are structured, including the roles of multiple Domain Controllers (GOAD-DC01, GOAD-DC02, GOAD-DC03), member servers, and how authentication and authorization are centrally managed within the Verdant domain.
-- 🔍 SMB Enumeration & Access Control:
-Learned how attackers enumerate SMB shares and permissions using tools like smbclient, and how misconfigured share permissions can expose sensitive data or credentials that lead to further compromise.
-- 📡 LDAP Enumeration & Domain Reconnaissance:
-Practiced querying LDAP to enumerate domain users, groups, service accounts, and policies, understanding how attackers build a full picture of a domain before exploiting it.
-- 🔐 Kerberos Authentication Weaknesses:
-Learned how Kerberos-based attacks (AS-REP roasting and Kerberoasting) work by abusing service account configurations, and why strong passwords and proper account settings are critical in AD security.
-- 🩸 Privilege Escalation with BloodHound:
-Used BloodHound to map real-world attack paths, identifying how seemingly low-privilege users can escalate to Domain Admin through ACL misconfigurations, group membership abuse, and delegated permissions.
-- 🖥️ Lateral Movement Techniques:
-Gained hands-on experience understanding how attackers move laterally between member servers (GOAD-SRV02, GOAD-SRV03) and domain controllers once credentials are obtained.
-- ⚙️ Credential Abuse & Trust Relationships:
-Learned how credential reuse, weak passwords, and improper trust relationships between systems allow attackers to pivot across multiple hosts in a domain.
-- 🛡️ Defensive Security Perspective:
-Developed an understanding of how these attacks could be detected and prevented, including least privilege, proper ACL configuration, monitoring authentication logs, and hardening Kerberos settings.
-- 🧪 Safe Enterprise Lab Practices:
-Learned how to safely build and operate a complex AD lab using VirtualBox Host-only networking, ensuring realistic testing without exposing real networks. 
+- 🏢 Enterprise Active Directory Architecture: How multi-DC environments function, including authentication, authorization, and replication across GOAD-DC01/02/03
+- 🔍 SMB Enumeration & Access Control: How insecure share permissions expose sensitive data and enable further compromise
+- 📡 LDAP Enumeration: How attackers systematically enumerate users, groups, service accounts, and policies to map a domain
+- 🔐 Kerberos Attack Techniques: Hands-on understanding of AS-REP roasting and Kerberoasting, and why service account hygiene matters
+- 🩸 Privilege Escalation with BloodHound: Identifying real-world attack paths from low-privilege users to Domain Admin
+- 🖥️ Lateral Movement: How attackers pivot between member servers and domain controllers after credential compromise
+- ⚙️ Credential Abuse: How weak passwords, credential reuse, and excessive permissions accelerate domain compromise
+- 🛡️ Defensive Security Insight: Why least privilege, secure ACLs, Kerberos hardening, and log monitoring are critical
+- 🧪 Safe Lab Design: How to build and operate a realistic AD lab using VirtualBox Host-only networking
 <br><br>
 ## 📈 Overall Growth
-This project deepened my understanding of Windows enterprise security, improved my structured approach to AD enumeration, and strengthened my ability to analyze realistic attack paths in complex environments.
+This project significantly improved my understanding of Windows enterprise security, sharpened my structured approach to Active Directory enumeration, and strengthened my ability to analyze realistic attack paths from both an attacker and defender perspective.
 <br><br>
 ## 🚀 How Can It Be Improved?
-- Add defensive detection and logging
-- Practice remediation and hardening steps
-- Simulate Blue Team monitoring
-- Automate enumeration workflows
+- Add detection and logging analysis (Blue Team view)
+- Practice remediation and AD hardening techniques
+- Integrate SIEM-style monitoring
+- Automate enumeration and data collection
 <br><br>
 ## 🎥 Video
 Coming soon — GOAD lab walkthrough and BloodHound analysis.
